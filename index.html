@@ -68,7 +68,146 @@ h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px}
   <div class="chip" id="mo">—</div>
 </div>
 
-<a class="download-link" href="https://raw.githubusercontent.com/mahmoudkhairyy-cell/flousy/main/index.html" download="flousy.html">نزّل الملف</a>
+<a class="download-link" href="https://github.com/mahmoudkhairyy-cell/flousy/raw/refs/heads/main/index.html" download="flousy.html">نزّل الملف</a>
+
+<div class="hero">
+  <div class="lbl">فاضل لك الشهر ده</div>
+  <div class="val" id="left">0 <small>ج.م</small></div>
+  <div class="sub" id="leftsub">لسه مضفتش حاجة</div>
+</div>
+
+<div class="grid">
+  <div class="mini"><div class="l">دخل الشهر</div><div class="v" id="s-in">0</div></div>
+  <div class="mini"><div class="l">صرفت</div><div class="v" id="s-out">0</div></div>
+  <div class="mini"><div class="l">دفعت ديون</div><div class="v" id="s-debt">0</div></div>
+</div>
+
+<div class="sec">
+  <div class="sec-h"><div class="t">الديون</div><button class="add" onclick="openSheet('debt')">+ حد</button></div>
+  <div id="debts"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-h"><div class="t">الدخل</div><button class="add" onclick="openSheet('income')">+ دخل</button></div>
+  <div id="incomes"></div>
+</div>
+
+<div class="sec">
+  <div class="sec-h"><div class="t">المصاريف</div><button class="add" onclick="openSheet('expense')">+ مصروف</button></div>
+  <div id="expenses"></div>
+</div>
+
+<div class="foot">أرقامك محفوظة على موبايلك انت بس</div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="in">
+    <h3 id="sheetTitle">زود</h3>
+    <div class="f" id="fName"><label id="lName">الاسم</label><input id="iName" autocomplete="off"></div>
+    <div class="f"><label id="lAmt">المبلغ</label><input id="iAmt" inputmode="decimal" autocomplete="off"></div>
+    <div class="f" id="fPaid" style="display:none"><label>دفعت منه</label><input id="iPaid" inputmode="decimal" autocomplete="off"></div>
+    <button class="save" onclick="saveRow()">حفظ</button>
+  </div>
+</div>
+
+<script>
+const K='flousy.v1';
+const SEED={income:[],expenses:[],debts:[]};
+let DB = JSON.parse(localStorage.getItem(K) || "null") || SEED;
+let kind='debt';
+function money(n){ return (Math.round(n*100)/100).toLocaleString('en-US'); }
+function openSheet(k){
+  kind=k;
+  const t={debt:'زود حد عليك',income:'زود دخل',expense:'زود مصروف'}[k];
+  document.getElementById('sheetTitle').textContent=t;
+  document.getElementById('lName').textContent = k==='debt'?'اسمه':'اسم الحاجة';
+  document.getElementById('fPaid').style.display = k==='debt'?'block':'none';
+  ['iName','iAmt','iPaid'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('sheet').classList.add('on');
+  setTimeout(()=>document.getElementById('iName').focus(),120);
+}
+function closeSheet(){document.getElementById('sheet').classList.remove('on')}
+function saveRow(){
+  const n=document.getElementById('iName').value.trim();
+  const a=parseFloat(document.getElementById('iAmt').value||'0')||0;
+  const p=parseFloat(document.getElementById('iPaid').value||'0')||0;
+  if(!n||a<=0){closeSheet();return}
+  if(kind==='debt') DB.debts.push({id:Date.now(),name:n,total:a,paid:p});
+  else if(kind==='income') DB.income.push({id:Date.now(),name:n,amount:a});
+  else DB.expenses.push({id:Date.now(),name:n,amount:a});
+  localStorage.setItem(K,JSON.stringify(DB));
+  closeSheet(); render();
+}
+function del(k,id){
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>فلوسي</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#0f1115;color:#eef1f6;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+  padding:18px 14px calc(30px + env(safe-area-inset-bottom));
+  max-width:520px;margin:0 auto;
+}
+h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.chip{background:#1c2029;border:1px solid #262b36;color:#9aa4b2;font-size:12px;padding:6px 11px;border-radius:999px}
+.download-link{display:block;text-align:center;margin:-6px 0 12px;background:#20242e;border:1px solid #3a2a18;color:#ff9a45;text-decoration:none;font-size:12px;font-weight:700;padding:8px 12px;border-radius:12px}
+.hero{
+  background:linear-gradient(160deg,#2a1a0d 0%,#1a1410 55%,#16181e 100%);
+  border:1px solid #3a2a18;border-radius:22px;padding:20px 18px;margin-bottom:12px;
+}
+.hero .lbl{font-size:13px;color:#c9a179;font-weight:600;margin-bottom:6px}
+.hero .val{font-size:40px;font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.hero .val small{font-size:16px;font-weight:600;color:#b9c0cc;letter-spacing:0}
+.hero .sub{font-size:12px;color:#7d8695;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
+.mini{background:#171a21;border:1px solid #232833;border-radius:16px;padding:11px 10px;text-align:center}
+.mini .l{font-size:10.5px;color:#7d8695;margin-bottom:5px;font-weight:600}
+.mini .v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.sec{margin-bottom:18px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;padding:0 2px}
+.sec-h .t{font-size:14px;font-weight:700;color:#dfe4ec}
+.sec-h .n{font-size:11px;color:#7d8695}
+.add{background:#20242e;border:1px solid #2c3240;color:#ff8a2b;font-size:12px;font-weight:700;
+  padding:7px 13px;border-radius:999px;cursor:pointer}
+.add:active{transform:scale(.96)}
+.card{background:#171a21;border:1px solid #232833;border-radius:16px;padding:13px 14px;margin-bottom:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nm{font-size:14px;font-weight:700}
+.am{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.am.warn{color:#ff8a2b}
+.bar{height:6px;background:#22262f;border-radius:99px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a2b,#ffb56b);border-radius:99px}
+.meta{font-size:11px;color:#7d8695;margin-top:6px;display:flex;justify-content:space-between}
+.del{background:none;border:0;color:#4d5462;font-size:15px;cursor:pointer;padding:2px 4px}
+.empty{background:#14171d;border:1px dashed #2a2f3a;border-radius:16px;padding:18px;text-align:center;color:#5f6775;font-size:12.5px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:50}
+.sheet.on{display:flex}
+.sheet .in{background:#171a21;border-radius:22px 22px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:0 auto}
+.sheet h3{margin:0 0 14px;font-size:16px}
+.f{margin-bottom:11px}
+.f label{display:block;font-size:12px;color:#8b93a1;margin-bottom:5px;font-weight:600}
+.f input{width:100%;background:#0f1115;border:1px solid #2a2f3a;border-radius:12px;color:#eef1f6;
+  padding:13px 12px;font-size:16px;font-family:inherit}
+.f input:focus{outline:none;border-color:#ff8a2b}
+.save{width:100%;background:linear-gradient(180deg,#ff9333,#f0741a);border:0;color:#1a1206;
+  font-weight:800;font-size:16px;padding:15px;border-radius:14px;margin-top:6px;cursor:pointer;font-family:inherit}
+.save:active{transform:scale(.98)}
+.foot{text-align:center;font-size:10.5px;color:#3f4653;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>فلوسي</h1>
+  <div class="chip" id="mo">—</div>
+</div>
+
+<a class="download-link" href="https://github.com/mahmoudkhairyy-cell/flousy/raw/refs/heads/main/index.html" download="flousy.html">نزّل الملف</a>
 
 <div class="hero">
   <div class="lbl">فاضل لك الشهر ده</div>
