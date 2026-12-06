@@ -1,207 +1,395 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1115">
 <title>فلوسي</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-body{background:#0f1115;color:#eef1f6;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
-.wrap{max-width:520px;margin:0 auto;padding:18px 14px calc(96px + env(safe-area-inset-bottom))}
-h1{font-size:22px;font-weight:800;letter-spacing:-.3px}
-.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.chip{background:#1c2029;border:1px solid #262b36;color:#9aa4b2;font-size:12px;padding:6px 11px;border-radius:999px}
-.page{display:none;animation:fade .22s ease}
-.page.on{display:block}
+:root{
+  --bg:#0f1115;--card:#171a21;--card2:#1e222b;--line:#262b36;
+  --text:#f2f3f5;--muted:#8b93a3;--acc:#ff8a2b;--danger:#ff5d5d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--text);direction:rtl;
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  -webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh;padding-bottom:48px}
+button{font-family:inherit;cursor:pointer}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+.wrap{max-width:480px;margin:0 auto;padding:16px 14px calc(92px + env(safe-area-inset-bottom))}
+
+/* الشريط العلوي */
+.top{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 14px}
+.top h1{font-size:26px;font-weight:800;color:var(--acc)}
+.chip{font-size:13px;color:var(--acc);background:#1d1610;border:1px solid #3a2a1a;
+  padding:5px 12px;border-radius:99px}
+
+/* الكارت الكبير */
+.hero{background:linear-gradient(160deg,#24180d,#171a21 70%);border:1px solid #3a2a1a;
+  border-radius:18px;padding:18px 18px 16px}
+.hero .label{font-size:15px;color:var(--muted)}
+.hero .big{font-size:42px;font-weight:800;line-height:1.1;margin:8px 0 8px}
+.hero .big small{font-size:16px;font-weight:600;color:var(--muted)}
+.hero .note{font-size:13px;color:var(--muted)}
+
+/* الكروت الصغيرة الـ٣ */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;min-width:0}
+.stat .lbl{font-size:12px;color:var(--muted);white-space:nowrap}
+.stat .val{font-size:16px;font-weight:800;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* الأقسام */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden}
+.panel-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 16px;border-bottom:1px solid var(--line)}
+.panel-h h2{font-size:17px;font-weight:700}
+.plus{width:34px;height:34px;border-radius:99px;border:1px solid var(--acc);background:transparent;
+  color:var(--acc);font-size:20px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center}
+.plus:active{background:#2a1c0f}
+.panel-b{padding:0 16px}
+
+.empty{margin:12px 0;border:1px dashed var(--line);border-radius:12px;padding:16px 12px;
+  color:var(--muted);font-size:14px;text-align:center;line-height:1.6}
+
+/* صف دخل / مصروف: الاسم | المبلغ | ✕ */
+.item{display:grid;grid-template-columns:1fr auto 32px;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .name{font-weight:600;word-break:break-word;min-width:0}
+.item .amt{font-weight:700;text-align:left;white-space:nowrap}
+
+/* الدين */
+.debt{padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.debt:last-child{border-bottom:none}
+.debt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.debt-who{display:flex;align-items:center;gap:6px;min-width:0}
+.debt-name{font-weight:700;font-size:16px;word-break:break-word;min-width:0}
+.debt-rem{font-size:13px;color:var(--muted);white-space:nowrap}
+.debt-rem b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.small{font-size:13px;color:var(--muted)}
+
+.x{width:32px;height:32px;border-radius:8px;border:none;background:transparent;color:var(--muted);
+  font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.x:active{color:var(--danger);background:var(--card2)}
+
+/* الشيت */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.ov.open{display:flex}
+.sheet{width:100%;max-width:480px;background:var(--card);border-radius:20px 20px 0 0;
+  border-top:1px solid var(--line);padding:18px 16px calc(20px + env(safe-area-inset-bottom));
+  animation:up .22s ease}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet h3{font-size:18px;margin-bottom:4px}
+.sheet label{display:block;font-size:14px;color:var(--muted);margin:12px 2px 6px}
+.sheet input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);
+  border-radius:12px;padding:14px;font-size:17px;outline:none;font-family:inherit}
+.sheet input:focus{border-color:var(--acc)}
+.sheet input.num{text-align:right}
+.save{width:100%;margin-top:18px;padding:16px;border:none;border-radius:14px;background:var(--acc);
+  color:#1a1006;font-size:19px;font-weight:800}
+.save:active{opacity:.85}
+.cancel{width:100%;margin-top:8px;padding:12px;border:none;background:none;color:var(--muted);font-size:15px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--card2);
+  border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:20}
+
+.page{display:none}
+.page.on{display:block;animation:fade .2s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.hero{background:linear-gradient(160deg,#2a1a0d,#1a1410 55%,#16181e);border:1px solid #3a2a18;border-radius:22px;padding:20px 18px;margin-bottom:12px}
-.hero .lbl{font-size:13px;color:#c9a179;font-weight:600;margin-bottom:6px}
-.hero .val{font-size:42px;font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1.1}
-.hero .val small{font-size:16px;font-weight:600;color:#b9c0cc;letter-spacing:0}
-.hero .sub{font-size:12px;color:#7d8695;margin-top:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
-.mini{background:#171a21;border:1px solid #232833;border-radius:16px;padding:11px 10px;text-align:center}
-.mini .l{font-size:10.5px;color:#7d8695;margin-bottom:5px;font-weight:600}
-.mini .v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
-.wide{background:#171a21;border:1px solid #232833;border-radius:18px;padding:16px;margin-bottom:12px}
-.wide .t{font-size:12px;color:#8b93a1;font-weight:600;margin-bottom:6px}
-.wide .n{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:#ff8a2b}
-.wide .s{font-size:11.5px;color:#7d8695;margin-top:6px}
-.sec{margin-bottom:18px}
-.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;padding:0 2px}
-.sec-h .t{font-size:14px;font-weight:700;color:#dfe4ec}
-.add{background:#20242e;border:1px solid #2c3240;color:#ff8a2b;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer}
-.add:active{transform:scale(.96)}
-.card{background:#171a21;border:1px solid #232833;border-radius:16px;padding:13px 14px;margin-bottom:8px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.nm{font-size:14px;font-weight:700}
-.am{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.am.warn{color:#ff8a2b}
-.bar{height:6px;background:#22262f;border-radius:99px;margin-top:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a2b,#ffb56b);border-radius:99px}
-.meta{font-size:11px;color:#7d8695;margin-top:6px;display:flex;justify-content:space-between}
-.del{background:none;border:0;color:#4d5462;font-size:15px;cursor:pointer;padding:2px 4px}
-.empty{background:#14171d;border:1px dashed #2a2f3a;border-radius:16px;padding:18px;text-align:center;color:#5f6775;font-size:12.5px}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(17,19,24,.96);border-top:1px solid #232833;display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:40}
-.tabs .in{display:flex;width:100%;max-width:520px;margin:0 auto}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(15,17,21,.97);border-top:1px solid #232833;z-index:40;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tabs .tin{display:flex;max-width:480px;margin:0 auto}
 .tabs button{flex:1;background:none;border:0;color:#6b7383;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:10.5px;font-weight:700;font-family:inherit;cursor:pointer;border-radius:12px}
 .tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabs button.on{color:#ff8a2b}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:flex-end;z-index:60}
-.sheet.on{display:flex}
-.sheet .in{background:#171a21;border-radius:22px 22px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:0 auto}
-.sheet h3{margin:0 0 14px;font-size:16px}
-.f{margin-bottom:11px}
-.f label{display:block;font-size:12px;color:#8b93a1;margin-bottom:5px;font-weight:600}
-.f input{width:100%;background:#0f1115;border:1px solid #2a2f3a;border-radius:12px;color:#eef1f6;padding:13px 12px;font-size:16px;font-family:inherit}
-.f input:focus{outline:none;border-color:#ff8a2b}
-.save{width:100%;background:linear-gradient(180deg,#ff9333,#f0741a);border:0;color:#1a1206;font-weight:800;font-size:16px;padding:15px;border-radius:14px;margin-top:6px;cursor:pointer;font-family:inherit}
-.save:active{transform:scale(.98)}
+.owed{margin-top:12px;background:#171a21;border:1px solid #232833;border-radius:18px;padding:16px}
+.owed .t{font-size:12px;color:#8b93a1;font-weight:600;margin-bottom:6px}
+.owed .n{font-size:26px;font-weight:800;color:#ff8a2b;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.owed .s{font-size:11.5px;color:#7d8695;margin-top:6px}
 </style>
 </head>
 <body>
 <a class="download-link" href="https://raw.githubusercontent.com/mahmoudkhairyy-cell/flousy/main/index.html" download="index.html">نزّل الملف</a>
-<style>.download-link{display:block;width:max-content;max-width:100%;margin:10px auto 0;background:#20242e;border:1px solid #2c3240;color:#ff8a2b;text-decoration:none;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px}</style>
+<style>.download-link{display:block;width:max-content;max-width:calc(100% - 28px);margin:10px auto 0;background:#20242e;border:1px solid #2c3240;color:#ff8a2b;text-decoration:none;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px}</style>
 <div class="wrap">
+
+  <header class="top">
+    <h1>فلوسي</h1>
+    <span class="chip" id="month"></span>
+  </header>
+
   <section class="page on" id="p-home">
-    <div class="head"><h1>فلوسي</h1><div class="chip" id="mo">—</div></div>
-    <div class="hero">
-      <div class="lbl">فاضل لك الشهر ده</div>
-      <div class="val" id="left">0 <small>ج.م</small></div>
-      <div class="sub" id="leftsub">لسه مضفتش حاجة</div>
-    </div>
-    <div class="grid">
-      <div class="mini"><div class="l">دخل الشهر</div><div class="v" id="s-in">0</div></div>
-      <div class="mini"><div class="l">صرفت</div><div class="v" id="s-out">0</div></div>
-      <div class="mini"><div class="l">دفعت ديون</div><div class="v" id="s-debt">0</div></div>
-    </div>
-    <div class="wide">
-      <div class="t">إجمالي اللي عليك</div>
-      <div class="n" id="total-rem">0</div>
-      <div class="s" id="total-sub">مفيش حد عليك لسه</div>
-    </div>
-    <div class="sec-h" style="margin-top:4px"><div class="t">أقرب ناس عليك</div>
-      <button class="add" onclick="go('debts')">الكل</button></div>
-    <div id="home-debts"></div>
+  <section class="hero">
+    <div class="label">فاضل لك الشهر ده</div>
+    <div class="big" id="left">0</div>
+    <div class="note" id="leftNote"></div>
   </section>
+
+  <div class="stats">
+    <div class="stat"><div class="lbl">دخل الشهر</div><div class="val" id="totInc">0</div></div>
+    <div class="stat"><div class="lbl">صرفت</div><div class="val" id="totExp">0</div></div>
+    <div class="stat"><div class="lbl">دفعت ديون</div><div class="val" id="totPaid">0</div></div>
+  </div>
+
+  <div class="owed"><div class="t">إجمالي اللي عليك</div><div class="n" id="owedN">0</div><div class="s" id="owedS">مفيش حد عليك لسه</div></div>
+  </section>
+
   <section class="page" id="p-debts">
-    <div class="head"><h1>الديون</h1><div class="chip" id="dcount">فاضي</div></div>
-    <div id="debts"></div>
-    <button class="add" style="width:100%;padding:14px;margin-top:6px" onclick="openSheet('debt')">+ زود حد عليك</button>
+  <section class="panel">
+    <div class="panel-h">
+      <h2>الديون</h2>
+      <button class="plus" data-add="debts" aria-label="ضيف دين">+</button>
+    </div>
+    <div class="panel-b" id="debts"></div>
   </section>
+
+  </section>
+
   <section class="page" id="p-flow">
-    <div class="head"><h1>الحركة</h1><div class="chip" id="fcount">فاضي</div></div>
-    <div class="sec">
-      <div class="sec-h"><div class="t">الدخل</div><button class="add" onclick="openSheet('income')">+ دخل</button></div>
-      <div id="incomes"></div>
+  <section class="panel">
+    <div class="panel-h">
+      <h2>الدخل</h2>
+      <button class="plus" data-add="income" aria-label="ضيف دخل">+</button>
     </div>
-    <div class="sec">
-      <div class="sec-h"><div class="t">المصاريف</div><button class="add" onclick="openSheet('expense')">+ مصروف</button></div>
-      <div id="expenses"></div>
-    </div>
+    <div class="panel-b" id="income"></div>
   </section>
+
+  <section class="panel">
+    <div class="panel-h">
+      <h2>المصاريف</h2>
+      <button class="plus" data-add="expenses" aria-label="ضيف مصروف">+</button>
+    </div>
+    <div class="panel-b" id="expenses"></div>
+  </section>
+  </section>
+
 </div>
-<nav class="tabs"><div class="in">
-  <button class="on" data-p="home" onclick="go('home')">
-    <svg viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
-  <button data-p="debts" onclick="go('debts')">
-    <svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>الديون</span></button>
-  <button data-p="flow" onclick="go('flow')">
-    <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg><span>الحركة</span></button>
+
+<nav class="tabs"><div class="tin">
+  <button class="on" data-p="home"><svg viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
+  <button data-p="debts"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>الديون</span></button>
+  <button data-p="flow"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg><span>الحركة</span></button>
 </div></nav>
-<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
-  <div class="in">
-    <h3 id="sheetTitle">زود</h3>
-    <div class="f"><label id="lName">الاسم</label><input id="iName" autocomplete="off"></div>
-    <div class="f"><label>المبلغ</label><input id="iAmt" inputmode="decimal" autocomplete="off"></div>
-    <div class="f" id="fPaid" style="display:none"><label>دفعت منه</label><input id="iPaid" inputmode="decimal" autocomplete="off"></div>
-    <button class="save" onclick="saveRow()">حفظ</button>
+
+<div class="ov" id="ov">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h3 id="sheetTitle"></h3>
+    <label for="fName">الاسم</label>
+    <input id="fName" maxlength="40" autocomplete="off">
+    <label for="fAmt">المبلغ</label>
+    <input id="fAmt" class="num" inputmode="decimal" autocomplete="off" placeholder="0">
+    <div id="paidWrap" hidden>
+      <label for="fPaid">دفعت منه</label>
+      <input id="fPaid" class="num" inputmode="decimal" autocomplete="off" placeholder="0">
+    </div>
+    <button class="save" id="saveBtn">حفظ</button>
+    <button class="cancel" id="cancelBtn">إلغاء</button>
   </div>
 </div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const K='flousy.v2';
-const SEED={income:[],expenses:[],debts:[]};
-let DB = JSON.parse(localStorage.getItem(K)||'null') || SEED;
-let kind='debt';
-function money(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
-function esc(s){return String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}
-function go(p){
-  document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
-  document.getElementById('p-'+p).classList.add('on');
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
-  window.scrollTo(0,0);
-}
-function openSheet(k){
-  kind=k;
-  document.getElementById('sheetTitle').textContent={debt:'زود حد عليك',income:'زود دخل',expense:'زود مصروف'}[k];
-  document.getElementById('lName').textContent = k==='debt'?'اسمه':'اسم الحاجة';
-  document.getElementById('fPaid').style.display = k==='debt'?'block':'none';
-  ['iName','iAmt','iPaid'].forEach(i=>document.getElementById(i).value='');
-  document.getElementById('sheet').classList.add('on');
-  setTimeout(()=>document.getElementById('iName').focus(),120);
-}
-function closeSheet(){document.getElementById('sheet').classList.remove('on')}
-function saveRow(){
-  const n=document.getElementById('iName').value.trim();
-  const a=parseFloat(document.getElementById('iAmt').value||'0')||0;
-  const p=parseFloat(document.getElementById('iPaid').value||'0')||0;
-  if(!n||a<=0){closeSheet();return}
-  if(kind==='debt') DB.debts.push({id:Date.now(),name:n,total:a,paid:p});
-  else if(kind==='income') DB.income.push({id:Date.now(),name:n,amount:a});
-  else DB.expenses.push({id:Date.now(),name:n,amount:a});
-  localStorage.setItem(K,JSON.stringify(DB)); closeSheet(); render();
-}
-function del(k,id){DB[k]=DB[k].filter(x=>x.id!==id);localStorage.setItem(K,JSON.stringify(DB));render()}
-function render(){
-  const inc=DB.income.reduce((s,x)=>s+x.amount,0);
-  const exp=DB.expenses.reduce((s,x)=>s+x.amount,0);
-  const paid=DB.debts.reduce((s,x)=>s+(x.paid||0),0);
-  const left=inc-exp-paid;
-  const rem=DB.debts.reduce((s,x)=>s+Math.max(x.total-(x.paid||0),0),0);
-  const tot=DB.debts.reduce((s,x)=>s+x.total,0);
-  document.getElementById('s-in').textContent=money(inc);
-  document.getElementById('s-out').textContent=money(exp);
-  document.getElementById('s-debt').textContent=money(paid);
-  document.getElementById('left').innerHTML=money(left)+' <small>ج.م</small>';
-  const n=DB.income.length+DB.expenses.length+DB.debts.length;
-  document.getElementById('leftsub').textContent=n?'بعد ما شيلنا اللي صرفته واللي دفعته من الديون':'لسه مضفتش حاجة';
-  document.getElementById('total-rem').textContent=money(rem)+' ج.م';
-  document.getElementById('total-sub').textContent=DB.debts.length?('من '+money(tot)+' — دفعت '+money(paid)):'مفيش حد عليك لسه';
-  document.getElementById('mo').textContent=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
-  document.getElementById('dcount').textContent=DB.debts.length?DB.debts.length+' حد':'فاضي';
-  document.getElementById('fcount').textContent=(DB.income.length+DB.expenses.length)||'فاضي';
+(function(){
+  const KEY = 'flosy-v1';
+  const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const KIND_TITLES = {income:'دخل جديد', expenses:'مصروف جديد', debts:'دين جديد'};
+  const EMPTY_MSG = {
+    debts: 'مفيش حد عليك لسه، اضغط +',
+    income: 'مفيش دخل مسجل لسه، اضغط +',
+    expenses: 'مفيش مصاريف مسجلة لسه، اضغط +'
+  };
 
-  document.getElementById('debts').innerHTML = DB.debts.length? DB.debts.map(d=>{
-    const r=Math.max(d.total-(d.paid||0),0);
-    const pc=d.total?Math.min(100,(d.paid||0)/d.total*100):0;
-    return '<div class="card"><div class="row"><div class="row" style="gap:6px"><div class="nm">'+esc(d.name)+'</div>'+
-      '<button class="del" onclick="del(\'debts\','+d.id+')">✕</button></div>'+
-      '<div class="am '+(r>0?'warn':'')+'">'+money(r)+'</div></div>'+
-      '<div class="bar"><i style="width:'+pc+'%"></i></div>'+
-      '<div class="meta"><span>دفعت '+money(d.paid||0)+'</span><span>من '+money(d.total)+'</span></div></div>'
-  }).join('') : '<div class="empty">مفيش حد عليك لسه، اضغط +</div>';
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n).toLocaleString('en-US', {maximumFractionDigits: 2});
+  const N = n => '<span class="num">' + (n < 0 ? '-' : '') + fmt(Math.abs(n)) + '</span>';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const sum = (arr, k = 'amount') => arr.reduce((s, x) => s + (Number(x[k]) || 0), 0);
 
-  const top = DB.debts.map(d=>({...d, r:Math.max(d.total-(d.paid||0),0)}))
-                      .filter(d=>d.r>0).sort((a,b)=>b.r-a.r).slice(0,3);
-  document.getElementById('home-debts').innerHTML = top.length ? top.map(d=>
-    '<div class="card"><div class="row"><div class="nm">'+esc(d.name)+'</div>'+
-    '<div class="am warn">'+money(d.r)+'</div></div></div>').join('')
-    : '<div class="empty">مفيش حد عليك لسه</div>';
+  function load(){
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY));
+      if (d && Array.isArray(d.income) && Array.isArray(d.expenses) && Array.isArray(d.debts)) return d;
+    } catch(e){}
+    return {income:[], expenses:[], debts:[]};
+  }
+  let data = load();
 
-  document.getElementById('incomes').innerHTML = DB.income.length? DB.income.map(x=>'<div class="card"><div class="row">'+
-      '<div class="row" style="gap:6px"><div class="nm">'+esc(x.name)+'</div>'+
-      '<button class="del" onclick="del(\'income\','+x.id+')">✕</button></div>'+
-      '<div class="am">'+money(x.amount)+'</div></div></div>').join('')
-    : '<div class="empty">مفيش دخل مسجل لسه، اضغط +</div>';
+  function persist(){
+    try { localStorage.setItem(KEY, JSON.stringify(data)); }
+    catch(e){ toast('ما قدرتش أحفظ على الجهاز ده'); }
+  }
 
-  document.getElementById('expenses').innerHTML = DB.expenses.length? DB.expenses.map(x=>'<div class="card"><div class="row">'+
-      '<div class="row" style="gap:6px"><div class="nm">'+esc(x.name)+'</div>'+
-      '<button class="del" onclick="del(\'expenses\','+x.id+')">✕</button></div>'+
-      '<div class="am">'+money(x.amount)+'</div></div></div>').join('')
-    : '<div class="empty">مفيش مصاريف مسجلة لسه، اضغط +</div>';
-}
-render();
+  function toast(msg){
+    const t = $('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.style.display = 'none', 2200);
+  }
+
+  function render(){
+    const inc = sum(data.income);
+    const exp = sum(data.expenses);
+    const paid = sum(data.debts, 'paid');
+    const left = inc - exp - paid;
+    const hasAny = data.income.length || data.expenses.length || data.debts.length;
+
+    $('left').innerHTML = N(left) + ' <small>ج.م</small>';
+    $('leftNote').textContent = !hasAny ? 'لسه ما سجلتش حاجة الشهر ده'
+      : left < 0 ? 'صرفت أكتر من دخلك بـ ' + fmt(-left)
+      : 'ده اللي هيفضل بعد الصرف والديون';
+
+    $('totInc').innerHTML = N(inc);
+    $('totExp').innerHTML = N(exp);
+    $('totPaid').innerHTML = N(paid);
+
+    // الديون
+    $('debts').innerHTML = data.debts.length ? data.debts.map(d => {
+      const total = Number(d.amount) || 0;
+      const p = Number(d.paid) || 0;
+      const rem = Math.max(0, total - p);
+      const pct = total > 0 ? Math.min(100, p / total * 100) : 0;
+      return `<div class="debt">
+        <div class="debt-top">
+          <div class="debt-who">
+            <span class="debt-name">${esc(d.name)}</span>
+            <button class="x" data-del="debts" data-id="${esc(d.id)}" aria-label="امسح">✕</button>
+          </div>
+          <span class="debt-rem">فاضل <b>${N(rem)}</b> ج.م</span>
+        </div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="small">دفعت ${N(p)} من ${N(total)}</div>
+      </div>`;
+    }).join('') : `<div class="empty">${EMPTY_MSG.debts}</div>`;
+
+    // الدخل والمصاريف
+    ['income','expenses'].forEach(kind => {
+      $(kind).innerHTML = data[kind].length ? data[kind].map(x => `
+        <div class="item">
+          <span class="name">${esc(x.name)}</span>
+          <span class="amt">${N(x.amount)}</span>
+          <button class="x" data-del="${kind}" data-id="${esc(x.id)}" aria-label="امسح">✕</button>
+        </div>`).join('') : `<div class="empty">${EMPTY_MSG[kind]}</div>`;
+    });
+  }
+
+  // ---- الشيت ----
+  let curKind = null;
+
+  function openSheet(kind){
+    curKind = kind;
+    $('sheetTitle').textContent = KIND_TITLES[kind];
+    $('fName').value = '';
+    $('fAmt').value = '';
+    $('fPaid').value = '';
+    $('paidWrap').hidden = kind !== 'debts';
+    $('ov').classList.add('open');
+    setTimeout(() => $('fName').focus(), 80);
+  }
+  function closeSheet(){
+    $('ov').classList.remove('open');
+    document.activeElement && document.activeElement.blur();
+  }
+
+  // يحوّل الأرقام العربي/الهندي لأرقام لاتينية ويشيل الفواصل
+  function parseNum(s){
+    s = String(s)
+      .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/[,\s٬]/g, '')
+      .replace('٫', '.')
+      .trim();
+    if (s === '') return 0;
+    const n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function saveItem(){
+    const name = $('fName').value.trim();
+    const amt = parseNum($('fAmt').value);
+    const paid = curKind === 'debts' ? parseNum($('fPaid').value) : 0;
+
+    if (!name) { $('fName').focus(); return; }
+    if (!(amt > 0)) { $('fAmt').focus(); return; }
+    if (!(paid >= 0)) { $('fPaid').focus(); return; }
+
+    const item = {id: Date.now() + '' + Math.floor(Math.random() * 1000), name, amount: amt};
+    if (curKind === 'debts') item.paid = paid;
+
+    data[curKind].push(item);
+    persist();
+    closeSheet();
+    render();
+  }
+
+  function removeItem(kind, id){
+    if (!confirm('تمسح الخانة دي؟')) return;
+    data[kind] = data[kind].filter(x => String(x.id) !== String(id));
+    persist();
+    render();
+  }
+
+  // ---- الأحداث ----
+  document.addEventListener('click', e => {
+    const del = e.target.closest('[data-del]');
+    if (del) { removeItem(del.dataset.del, del.dataset.id); return; }
+    const add = e.target.closest('[data-add]');
+    if (add) { openSheet(add.dataset.add); return; }
+  });
+
+  $('saveBtn').addEventListener('click', saveItem);
+  $('cancelBtn').addEventListener('click', closeSheet);
+  $('ov').addEventListener('click', e => { if (e.target.id === 'ov') closeSheet(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  $('fName').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); $('fAmt').focus(); }
+  });
+  $('fAmt').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (curKind === 'debts') $('fPaid').focus(); else saveItem();
+    }
+  });
+  $('fPaid').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); saveItem(); }
+  });
+
+  // ---- التشغيل ----
+  const now = new Date();
+  $('month').textContent = MONTHS[now.getMonth()] + ' ' + now.getFullYear();
+  render();
+})();
+</script>
+<script>
+(function(){
+  function go(p){
+    document.querySelectorAll('.page').forEach(function(e){e.classList.toggle('on', e.id==='p-'+p)});
+    document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on', b.dataset.p===p)});
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.p)})});
+  window.go=go;
+
+  function fm(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
+  function owed(){
+    var d=null;
+    try{ d=JSON.parse(localStorage.getItem('flosy-v1')) }catch(e){}
+    if(!d||!Array.isArray(d.debts)) return;
+    var tot=0,paid=0,rem=0;
+    d.debts.forEach(function(x){ tot+=x.amount||0; paid+=x.paid||0; rem+=Math.max((x.amount||0)-(x.paid||0),0) });
+    var n=document.getElementById('owedN'), s=document.getElementById('owedS');
+    if(!n) return;
+    n.textContent=fm(rem)+' ج.م';
+    s.textContent = d.debts.length ? ('من '+fm(tot)+' — دفعت '+fm(paid)) : 'مفيش حد عليك لسه';
+  }
+  owed();
+  var box=document.getElementById('debts');
+  if(box){ new MutationObserver(owed).observe(box,{childList:true,subtree:true}) }
+})();
 </script>
 </body>
 </html>
