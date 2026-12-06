@@ -6,36 +6,32 @@
 <meta name="theme-color" content="#0f1115">
 <title>فلوسي</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{
-  background:#0f1115;color:#eef1f6;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
-  padding:18px 14px calc(30px + env(safe-area-inset-bottom));
-  max-width:520px;margin:0 auto;
-}
-h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{background:#0f1115;color:#eef1f6;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:22px;font-weight:800;letter-spacing:-.3px}
 .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .chip{background:#1c2029;border:1px solid #262b36;color:#9aa4b2;font-size:12px;padding:6px 11px;border-radius:999px}
-.download-link{display:block;text-align:center;margin:-6px 0 12px;background:#20242e;border:1px solid #3a2a18;color:#ff9a45;text-decoration:none;font-size:12px;font-weight:700;padding:8px 12px;border-radius:12px}
-.hero{
-  background:linear-gradient(160deg,#2a1a0d 0%,#1a1410 55%,#16181e 100%);
-  border:1px solid #3a2a18;border-radius:22px;padding:20px 18px;margin-bottom:12px;
-}
+.page{display:none;animation:fade .22s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(160deg,#2a1a0d,#1a1410 55%,#16181e);border:1px solid #3a2a18;border-radius:22px;padding:20px 18px;margin-bottom:12px}
 .hero .lbl{font-size:13px;color:#c9a179;font-weight:600;margin-bottom:6px}
-.hero .val{font-size:40px;font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1.1}
+.hero .val{font-size:42px;font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1.1}
 .hero .val small{font-size:16px;font-weight:600;color:#b9c0cc;letter-spacing:0}
 .hero .sub{font-size:12px;color:#7d8695;margin-top:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
 .mini{background:#171a21;border:1px solid #232833;border-radius:16px;padding:11px 10px;text-align:center}
 .mini .l{font-size:10.5px;color:#7d8695;margin-bottom:5px;font-weight:600}
 .mini .v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.wide{background:#171a21;border:1px solid #232833;border-radius:18px;padding:16px;margin-bottom:12px}
+.wide .t{font-size:12px;color:#8b93a1;font-weight:600;margin-bottom:6px}
+.wide .n{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:#ff8a2b}
+.wide .s{font-size:11.5px;color:#7d8695;margin-top:6px}
 .sec{margin-bottom:18px}
 .sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;padding:0 2px}
 .sec-h .t{font-size:14px;font-weight:700;color:#dfe4ec}
-.sec-h .n{font-size:11px;color:#7d8695}
-.add{background:#20242e;border:1px solid #2c3240;color:#ff8a2b;font-size:12px;font-weight:700;
-  padding:7px 13px;border-radius:999px;cursor:pointer}
+.add{background:#20242e;border:1px solid #2c3240;color:#ff8a2b;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer}
 .add:active{transform:scale(.96)}
 .card{background:#171a21;border:1px solid #232833;border-radius:16px;padding:13px 14px;margin-bottom:8px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -47,78 +43,98 @@ h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px}
 .meta{font-size:11px;color:#7d8695;margin-top:6px;display:flex;justify-content:space-between}
 .del{background:none;border:0;color:#4d5462;font-size:15px;cursor:pointer;padding:2px 4px}
 .empty{background:#14171d;border:1px dashed #2a2f3a;border-radius:16px;padding:18px;text-align:center;color:#5f6775;font-size:12.5px}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:50}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(17,19,24,.96);border-top:1px solid #232833;display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:40}
+.tabs .in{display:flex;width:100%;max-width:520px;margin:0 auto}
+.tabs button{flex:1;background:none;border:0;color:#6b7383;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:10.5px;font-weight:700;font-family:inherit;cursor:pointer;border-radius:12px}
+.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:#ff8a2b}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:flex-end;z-index:60}
 .sheet.on{display:flex}
 .sheet .in{background:#171a21;border-radius:22px 22px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:0 auto}
 .sheet h3{margin:0 0 14px;font-size:16px}
 .f{margin-bottom:11px}
 .f label{display:block;font-size:12px;color:#8b93a1;margin-bottom:5px;font-weight:600}
-.f input{width:100%;background:#0f1115;border:1px solid #2a2f3a;border-radius:12px;color:#eef1f6;
-  padding:13px 12px;font-size:16px;font-family:inherit}
+.f input{width:100%;background:#0f1115;border:1px solid #2a2f3a;border-radius:12px;color:#eef1f6;padding:13px 12px;font-size:16px;font-family:inherit}
 .f input:focus{outline:none;border-color:#ff8a2b}
-.save{width:100%;background:linear-gradient(180deg,#ff9333,#f0741a);border:0;color:#1a1206;
-  font-weight:800;font-size:16px;padding:15px;border-radius:14px;margin-top:6px;cursor:pointer;font-family:inherit}
+.save{width:100%;background:linear-gradient(180deg,#ff9333,#f0741a);border:0;color:#1a1206;font-weight:800;font-size:16px;padding:15px;border-radius:14px;margin-top:6px;cursor:pointer;font-family:inherit}
 .save:active{transform:scale(.98)}
-.foot{text-align:center;font-size:10.5px;color:#3f4653;margin-top:22px}
 </style>
 </head>
 <body>
-<div class="head">
-  <h1>فلوسي</h1>
-  <div class="chip" id="mo">—</div>
+<a class="download-link" href="https://raw.githubusercontent.com/mahmoudkhairyy-cell/flousy/main/index.html" download="index.html">نزّل الملف</a>
+<style>.download-link{display:block;width:max-content;max-width:100%;margin:10px auto 0;background:#20242e;border:1px solid #2c3240;color:#ff8a2b;text-decoration:none;font-size:12px;font-weight:700;padding:7px 13px;border-radius:999px}</style>
+<div class="wrap">
+  <section class="page on" id="p-home">
+    <div class="head"><h1>فلوسي</h1><div class="chip" id="mo">—</div></div>
+    <div class="hero">
+      <div class="lbl">فاضل لك الشهر ده</div>
+      <div class="val" id="left">0 <small>ج.م</small></div>
+      <div class="sub" id="leftsub">لسه مضفتش حاجة</div>
+    </div>
+    <div class="grid">
+      <div class="mini"><div class="l">دخل الشهر</div><div class="v" id="s-in">0</div></div>
+      <div class="mini"><div class="l">صرفت</div><div class="v" id="s-out">0</div></div>
+      <div class="mini"><div class="l">دفعت ديون</div><div class="v" id="s-debt">0</div></div>
+    </div>
+    <div class="wide">
+      <div class="t">إجمالي اللي عليك</div>
+      <div class="n" id="total-rem">0</div>
+      <div class="s" id="total-sub">مفيش حد عليك لسه</div>
+    </div>
+    <div class="sec-h" style="margin-top:4px"><div class="t">أقرب ناس عليك</div>
+      <button class="add" onclick="go('debts')">الكل</button></div>
+    <div id="home-debts"></div>
+  </section>
+  <section class="page" id="p-debts">
+    <div class="head"><h1>الديون</h1><div class="chip" id="dcount">فاضي</div></div>
+    <div id="debts"></div>
+    <button class="add" style="width:100%;padding:14px;margin-top:6px" onclick="openSheet('debt')">+ زود حد عليك</button>
+  </section>
+  <section class="page" id="p-flow">
+    <div class="head"><h1>الحركة</h1><div class="chip" id="fcount">فاضي</div></div>
+    <div class="sec">
+      <div class="sec-h"><div class="t">الدخل</div><button class="add" onclick="openSheet('income')">+ دخل</button></div>
+      <div id="incomes"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><div class="t">المصاريف</div><button class="add" onclick="openSheet('expense')">+ مصروف</button></div>
+      <div id="expenses"></div>
+    </div>
+  </section>
 </div>
-
-<a class="download-link" href="https://github.com/mahmoudkhairyy-cell/flousy/raw/refs/heads/main/index.html" download="flousy.html">نزّل الملف</a>
-
-<div class="hero">
-  <div class="lbl">فاضل لك الشهر ده</div>
-  <div class="val" id="left">0 <small>ج.م</small></div>
-  <div class="sub" id="leftsub">لسه مضفتش حاجة</div>
-</div>
-
-<div class="grid">
-  <div class="mini"><div class="l">دخل الشهر</div><div class="v" id="s-in">0</div></div>
-  <div class="mini"><div class="l">صرفت</div><div class="v" id="s-out">0</div></div>
-  <div class="mini"><div class="l">دفعت ديون</div><div class="v" id="s-debt">0</div></div>
-</div>
-
-<div class="sec">
-  <div class="sec-h"><div class="t">الديون</div><button class="add" onclick="openSheet('debt')">+ حد</button></div>
-  <div id="debts"></div>
-</div>
-
-<div class="sec">
-  <div class="sec-h"><div class="t">الدخل</div><button class="add" onclick="openSheet('income')">+ دخل</button></div>
-  <div id="incomes"></div>
-</div>
-
-<div class="sec">
-  <div class="sec-h"><div class="t">المصاريف</div><button class="add" onclick="openSheet('expense')">+ مصروف</button></div>
-  <div id="expenses"></div>
-</div>
-
-<div class="foot">أرقامك محفوظة على موبايلك انت بس</div>
-
+<nav class="tabs"><div class="in">
+  <button class="on" data-p="home" onclick="go('home')">
+    <svg viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
+  <button data-p="debts" onclick="go('debts')">
+    <svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>الديون</span></button>
+  <button data-p="flow" onclick="go('flow')">
+    <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg><span>الحركة</span></button>
+</div></nav>
 <div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
   <div class="in">
     <h3 id="sheetTitle">زود</h3>
-    <div class="f" id="fName"><label id="lName">الاسم</label><input id="iName" autocomplete="off"></div>
-    <div class="f"><label id="lAmt">المبلغ</label><input id="iAmt" inputmode="decimal" autocomplete="off"></div>
+    <div class="f"><label id="lName">الاسم</label><input id="iName" autocomplete="off"></div>
+    <div class="f"><label>المبلغ</label><input id="iAmt" inputmode="decimal" autocomplete="off"></div>
     <div class="f" id="fPaid" style="display:none"><label>دفعت منه</label><input id="iPaid" inputmode="decimal" autocomplete="off"></div>
     <button class="save" onclick="saveRow()">حفظ</button>
   </div>
 </div>
-
 <script>
-const K='flousy.v1';
+const K='flousy.v2';
 const SEED={income:[],expenses:[],debts:[]};
-let DB = JSON.parse(localStorage.getItem(K) || "null") || SEED;
+let DB = JSON.parse(localStorage.getItem(K)||'null') || SEED;
 let kind='debt';
-function money(n){ return (Math.round(n*100)/100).toLocaleString('en-US'); }
+function money(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
+function esc(s){return String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}
+function go(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
+  document.getElementById('p-'+p).classList.add('on');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  window.scrollTo(0,0);
+}
 function openSheet(k){
   kind=k;
-  const t={debt:'زود حد عليك',income:'زود دخل',expense:'زود مصروف'}[k];
-  document.getElementById('sheetTitle').textContent=t;
+  document.getElementById('sheetTitle').textContent={debt:'زود حد عليك',income:'زود دخل',expense:'زود مصروف'}[k];
   document.getElementById('lName').textContent = k==='debt'?'اسمه':'اسم الحاجة';
   document.getElementById('fPaid').style.display = k==='debt'?'block':'none';
   ['iName','iAmt','iPaid'].forEach(i=>document.getElementById(i).value='');
@@ -134,192 +150,57 @@ function saveRow(){
   if(kind==='debt') DB.debts.push({id:Date.now(),name:n,total:a,paid:p});
   else if(kind==='income') DB.income.push({id:Date.now(),name:n,amount:a});
   else DB.expenses.push({id:Date.now(),name:n,amount:a});
-  localStorage.setItem(K,JSON.stringify(DB));
-  closeSheet(); render();
+  localStorage.setItem(K,JSON.stringify(DB)); closeSheet(); render();
 }
-function del(k,id){
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
-<title>فلوسي</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{
-  background:#0f1115;color:#eef1f6;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
-  padding:18px 14px calc(30px + env(safe-area-inset-bottom));
-  max-width:520px;margin:0 auto;
-}
-h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px}
-.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.chip{background:#1c2029;border:1px solid #262b36;color:#9aa4b2;font-size:12px;padding:6px 11px;border-radius:999px}
-.download-link{display:block;text-align:center;margin:-6px 0 12px;background:#20242e;border:1px solid #3a2a18;color:#ff9a45;text-decoration:none;font-size:12px;font-weight:700;padding:8px 12px;border-radius:12px}
-.hero{
-  background:linear-gradient(160deg,#2a1a0d 0%,#1a1410 55%,#16181e 100%);
-  border:1px solid #3a2a18;border-radius:22px;padding:20px 18px;margin-bottom:12px;
-}
-.hero .lbl{font-size:13px;color:#c9a179;font-weight:600;margin-bottom:6px}
-.hero .val{font-size:40px;font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1.1}
-.hero .val small{font-size:16px;font-weight:600;color:#b9c0cc;letter-spacing:0}
-.hero .sub{font-size:12px;color:#7d8695;margin-top:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
-.mini{background:#171a21;border:1px solid #232833;border-radius:16px;padding:11px 10px;text-align:center}
-.mini .l{font-size:10.5px;color:#7d8695;margin-bottom:5px;font-weight:600}
-.mini .v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
-.sec{margin-bottom:18px}
-.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;padding:0 2px}
-.sec-h .t{font-size:14px;font-weight:700;color:#dfe4ec}
-.sec-h .n{font-size:11px;color:#7d8695}
-.add{background:#20242e;border:1px solid #2c3240;color:#ff8a2b;font-size:12px;font-weight:700;
-  padding:7px 13px;border-radius:999px;cursor:pointer}
-.add:active{transform:scale(.96)}
-.card{background:#171a21;border:1px solid #232833;border-radius:16px;padding:13px 14px;margin-bottom:8px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.nm{font-size:14px;font-weight:700}
-.am{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.am.warn{color:#ff8a2b}
-.bar{height:6px;background:#22262f;border-radius:99px;margin-top:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a2b,#ffb56b);border-radius:99px}
-.meta{font-size:11px;color:#7d8695;margin-top:6px;display:flex;justify-content:space-between}
-.del{background:none;border:0;color:#4d5462;font-size:15px;cursor:pointer;padding:2px 4px}
-.empty{background:#14171d;border:1px dashed #2a2f3a;border-radius:16px;padding:18px;text-align:center;color:#5f6775;font-size:12.5px}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:50}
-.sheet.on{display:flex}
-.sheet .in{background:#171a21;border-radius:22px 22px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:0 auto}
-.sheet h3{margin:0 0 14px;font-size:16px}
-.f{margin-bottom:11px}
-.f label{display:block;font-size:12px;color:#8b93a1;margin-bottom:5px;font-weight:600}
-.f input{width:100%;background:#0f1115;border:1px solid #2a2f3a;border-radius:12px;color:#eef1f6;
-  padding:13px 12px;font-size:16px;font-family:inherit}
-.f input:focus{outline:none;border-color:#ff8a2b}
-.save{width:100%;background:linear-gradient(180deg,#ff9333,#f0741a);border:0;color:#1a1206;
-  font-weight:800;font-size:16px;padding:15px;border-radius:14px;margin-top:6px;cursor:pointer;font-family:inherit}
-.save:active{transform:scale(.98)}
-.foot{text-align:center;font-size:10.5px;color:#3f4653;margin-top:22px}
-</style>
-</head>
-<body>
-<div class="head">
-  <h1>فلوسي</h1>
-  <div class="chip" id="mo">—</div>
-</div>
-
-<a class="download-link" href="https://github.com/mahmoudkhairyy-cell/flousy/raw/refs/heads/main/index.html" download="flousy.html">نزّل الملف</a>
-
-<div class="hero">
-  <div class="lbl">فاضل لك الشهر ده</div>
-  <div class="val" id="left">0 <small>ج.م</small></div>
-  <div class="sub" id="leftsub">لسه مضفتش حاجة</div>
-</div>
-
-<div class="grid">
-  <div class="mini"><div class="l">دخل الشهر</div><div class="v" id="s-in">0</div></div>
-  <div class="mini"><div class="l">صرفت</div><div class="v" id="s-out">0</div></div>
-  <div class="mini"><div class="l">دفعت ديون</div><div class="v" id="s-debt">0</div></div>
-</div>
-
-<div class="sec">
-  <div class="sec-h"><div class="t">الديون</div><button class="add" onclick="openSheet('debt')">+ حد</button></div>
-  <div id="debts"></div>
-</div>
-
-<div class="sec">
-  <div class="sec-h"><div class="t">الدخل</div><button class="add" onclick="openSheet('income')">+ دخل</button></div>
-  <div id="incomes"></div>
-</div>
-
-<div class="sec">
-  <div class="sec-h"><div class="t">المصاريف</div><button class="add" onclick="openSheet('expense')">+ مصروف</button></div>
-  <div id="expenses"></div>
-</div>
-
-<div class="foot">أرقامك محفوظة على موبايلك انت بس</div>
-
-<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
-  <div class="in">
-    <h3 id="sheetTitle">زود</h3>
-    <div class="f" id="fName"><label id="lName">الاسم</label><input id="iName" autocomplete="off"></div>
-    <div class="f"><label id="lAmt">المبلغ</label><input id="iAmt" inputmode="decimal" autocomplete="off"></div>
-    <div class="f" id="fPaid" style="display:none"><label>دفعت منه</label><input id="iPaid" inputmode="decimal" autocomplete="off"></div>
-    <button class="save" onclick="saveRow()">حفظ</button>
-  </div>
-</div>
-
-<script>
-const K='flousy.v1';
-const SEED={income:[],expenses:[],debts:[]};
-let DB = JSON.parse(localStorage.getItem(K) || "null") || SEED;
-let kind='debt';
-function money(n){ return (Math.round(n*100)/100).toLocaleString('en-US'); }
-function openSheet(k){
-  kind=k;
-  const t={debt:'زود حد عليك',income:'زود دخل',expense:'زود مصروف'}[k];
-  document.getElementById('sheetTitle').textContent=t;
-  document.getElementById('lName').textContent = k==='debt'?'اسمه':'اسم الحاجة';
-  document.getElementById('fPaid').style.display = k==='debt'?'block':'none';
-  ['iName','iAmt','iPaid'].forEach(i=>document.getElementById(i).value='');
-  document.getElementById('sheet').classList.add('on');
-  setTimeout(()=>document.getElementById('iName').focus(),120);
-}
-function closeSheet(){document.getElementById('sheet').classList.remove('on')}
-function saveRow(){
-  const n=document.getElementById('iName').value.trim();
-  const a=parseFloat(document.getElementById('iAmt').value||'0')||0;
-  const p=parseFloat(document.getElementById('iPaid').value||'0')||0;
-  if(!n||a<=0){closeSheet();return}
-  if(kind==='debt') DB.debts.push({id:Date.now(),name:n,total:a,paid:p});
-  else if(kind==='income') DB.income.push({id:Date.now(),name:n,amount:a});
-  else DB.expenses.push({id:Date.now(),name:n,amount:a});
-  localStorage.setItem(K,JSON.stringify(DB));
-  closeSheet(); render();
-}
-function del(k,id){
-  DB[k]=DB[k].filter(x=>x.id!==id);
-  localStorage.setItem(K,JSON.stringify(DB)); render();
-}
+function del(k,id){DB[k]=DB[k].filter(x=>x.id!==id);localStorage.setItem(K,JSON.stringify(DB));render()}
 function render(){
   const inc=DB.income.reduce((s,x)=>s+x.amount,0);
   const exp=DB.expenses.reduce((s,x)=>s+x.amount,0);
   const paid=DB.debts.reduce((s,x)=>s+(x.paid||0),0);
   const left=inc-exp-paid;
+  const rem=DB.debts.reduce((s,x)=>s+Math.max(x.total-(x.paid||0),0),0);
+  const tot=DB.debts.reduce((s,x)=>s+x.total,0);
   document.getElementById('s-in').textContent=money(inc);
   document.getElementById('s-out').textContent=money(exp);
   document.getElementById('s-debt').textContent=money(paid);
   document.getElementById('left').innerHTML=money(left)+' <small>ج.م</small>';
   const n=DB.income.length+DB.expenses.length+DB.debts.length;
-  document.getElementById('leftsub').textContent = n? 'بعد ما شيلنا اللي صرفته واللي دفعته من الديون' : 'لسه مضفتش حاجة';
+  document.getElementById('leftsub').textContent=n?'بعد ما شيلنا اللي صرفته واللي دفعته من الديون':'لسه مضفتش حاجة';
+  document.getElementById('total-rem').textContent=money(rem)+' ج.م';
+  document.getElementById('total-sub').textContent=DB.debts.length?('من '+money(tot)+' — دفعت '+money(paid)):'مفيش حد عليك لسه';
   document.getElementById('mo').textContent=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+  document.getElementById('dcount').textContent=DB.debts.length?DB.debts.length+' حد':'فاضي';
+  document.getElementById('fcount').textContent=(DB.income.length+DB.expenses.length)||'فاضي';
 
-  const dEl=document.getElementById('debts');
-  dEl.innerHTML = DB.debts.length? DB.debts.map(d=>{
-    const rem=Math.max(d.total-(d.paid||0),0);
+  document.getElementById('debts').innerHTML = DB.debts.length? DB.debts.map(d=>{
+    const r=Math.max(d.total-(d.paid||0),0);
     const pc=d.total?Math.min(100,(d.paid||0)/d.total*100):0;
-    return `<div class="card">
-      <div class="row"><div class="nm">${esc(d.name)}</div>
-        <div class="row" style="gap:6px"><div class="am ${rem>0?'warn':''}">${money(rem)}</div>
-        <button class="del" onclick="del('debts',${d.id})">✕</button></div></div>
-      <div class="bar"><i style="width:${pc}%"></i></div>
-      <div class="meta"><span>دفعت ${money(d.paid||0)}</span><span>من ${money(d.total)}</span></div>
-    </div>`}).join('') : `<div class="empty">مفيش حد عليك لسه. اضغط «+ حد».</div>`;
+    return '<div class="card"><div class="row"><div class="row" style="gap:6px"><div class="nm">'+esc(d.name)+'</div>'+
+      '<button class="del" onclick="del(\'debts\','+d.id+')">✕</button></div>'+
+      '<div class="am '+(r>0?'warn':'')+'">'+money(r)+'</div></div>'+
+      '<div class="bar"><i style="width:'+pc+'%"></i></div>'+
+      '<div class="meta"><span>دفعت '+money(d.paid||0)+'</span><span>من '+money(d.total)+'</span></div></div>'
+  }).join('') : '<div class="empty">مفيش حد عليك لسه، اضغط +</div>';
 
-  const iEl=document.getElementById('incomes');
-  iEl.innerHTML = DB.income.length? DB.income.map(x=>`<div class="card"><div class="row">
-      <div class="nm">${esc(x.name)}</div>
-      <div class="row" style="gap:6px"><div class="am">${money(x.amount)}</div>
-      <button class="del" onclick="del('income',${x.id})">✕</button></div></div></div>`).join('')
-    : `<div class="empty">ضيف مرتبك والكوميشن.</div>`;
+  const top = DB.debts.map(d=>({...d, r:Math.max(d.total-(d.paid||0),0)}))
+                      .filter(d=>d.r>0).sort((a,b)=>b.r-a.r).slice(0,3);
+  document.getElementById('home-debts').innerHTML = top.length ? top.map(d=>
+    '<div class="card"><div class="row"><div class="nm">'+esc(d.name)+'</div>'+
+    '<div class="am warn">'+money(d.r)+'</div></div></div>').join('')
+    : '<div class="empty">مفيش حد عليك لسه</div>';
 
-  const eEl=document.getElementById('expenses');
-  eEl.innerHTML = DB.expenses.length? DB.expenses.map(x=>`<div class="card"><div class="row">
-      <div class="nm">${esc(x.name)}</div>
-      <div class="row" style="gap:6px"><div class="am">${money(x.amount)}</div>
-      <button class="del" onclick="del('expenses',${x.id})">✕</button></div></div></div>`).join('')
-    : `<div class="empty">ضيف اللي بتصرفه.</div>`;
+  document.getElementById('incomes').innerHTML = DB.income.length? DB.income.map(x=>'<div class="card"><div class="row">'+
+      '<div class="row" style="gap:6px"><div class="nm">'+esc(x.name)+'</div>'+
+      '<button class="del" onclick="del(\'income\','+x.id+')">✕</button></div>'+
+      '<div class="am">'+money(x.amount)+'</div></div></div>').join('')
+    : '<div class="empty">مفيش دخل مسجل لسه، اضغط +</div>';
+
+  document.getElementById('expenses').innerHTML = DB.expenses.length? DB.expenses.map(x=>'<div class="card"><div class="row">'+
+      '<div class="row" style="gap:6px"><div class="nm">'+esc(x.name)+'</div>'+
+      '<button class="del" onclick="del(\'expenses\','+x.id+')">✕</button></div>'+
+      '<div class="am">'+money(x.amount)+'</div></div></div>').join('')
+    : '<div class="empty">مفيش مصاريف مسجلة لسه، اضغط +</div>';
 }
-function esc(s){return String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}
 render();
 </script>
 </body>
