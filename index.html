@@ -121,19 +121,19 @@ button{font-family:inherit;cursor:pointer}
 
   <section class="page on" id="p-home">
   <section class="hero">
-    <div class="label">فاضل لك الشهر ده</div>
+    <div class="label">فاضل لك</div>
     <div class="big" id="left">0</div>
     <div class="note" id="leftNote"></div>
   </section>
 
   <div class="stats">
-    <div class="stat"><div class="lbl">دخل الشهر</div><div class="val" id="totInc">0</div></div>
-    <div class="stat"><div class="lbl">صرفت</div><div class="val" id="totExp">0</div></div>
-    <div class="stat"><div class="lbl">دفعت ديون</div><div class="val" id="totPaid">0</div></div>
+    <div class="stat"><div class="lbl">إجمالي الدخل</div><div class="val" id="totInc">0</div></div>
+    <div class="stat"><div class="lbl">إجمالي الصرف</div><div class="val" id="totExp">0</div></div>
+    <div class="stat"><div class="lbl">إجمالي المسدد</div><div class="val" id="totPaid">0</div></div>
   </div>
 
   <div class="owed"><div class="t">إجمالي اللي عليك</div><div class="n" id="owedN">0</div><div class="s" id="owedS">مفيش حد عليك لسه</div></div>
-  <a class="download-link" href="https://raw.githubusercontent.com/mahmoudkhairyy-cell/flousy/main/index.html" download="index.html">نزّل الملف</a>
+  <a class="download-link" id="dl" href="index.html" download="flousy.html">نزّل الملف</a>
   </section>
 
   <section class="page" id="p-debts">
@@ -238,7 +238,7 @@ button{font-family:inherit;cursor:pointer}
     const hasAny = data.income.length || data.expenses.length || data.debts.length;
 
     $('left').innerHTML = N(left) + ' <small>ج.م</small>';
-    $('leftNote').textContent = !hasAny ? 'لسه ما سجلتش حاجة الشهر ده'
+    $('leftNote').textContent = !hasAny ? 'لسه ما سجلتش حاجة'
       : left < 0 ? 'صرفت أكتر من دخلك بـ ' + fmt(-left)
       : 'ده اللي هيفضل بعد الصرف والديون';
 
@@ -359,6 +359,11 @@ button{font-family:inherit;cursor:pointer}
   });
 
   // ---- التشغيل ----
+  // لو الصفحة مفتوحة من ملف محلي، لينك التنزيل مش هيلاقي حاجة
+  if (location.protocol === 'file:') {
+    const dl = document.getElementById('dl');
+    if (dl) dl.hidden = true;
+  }
   const now = new Date();
   $('month').textContent = MONTHS[now.getMonth()] + ' ' + now.getFullYear();
   render();
